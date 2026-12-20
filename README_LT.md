@@ -8,4 +8,6 @@ Agentui nereikia nutraukti montažo, jei nėra GitHub prieigos arba jis neturi l
 
 **Svarbu:** „patvirtinta“ reiškia peržiūrėtus įrodymus nurodytomis sąlygomis, o ne garantiją visoms Resolve versijoms. Įrankių patikra nepakeičia tikros vaizdo judesio ir garso perklausos. Kliento kūrybinis pasirinkimas išlieka svarbiausias.
 
+Fusion šablonų (`.setting` titrų, perėjimų, valdymo makrokomandų) kūrimas ir diegimas aprašytas [fusion-macro-authoring.md](modules/fusion-macro-authoring.md) ir [fusion-templates-packaging.md](modules/fusion-templates-packaging.md). Specializuoto Resolve informacinio agento taisyklės – [agents/AA_RESOLVE_SPECIALIST_LT.md](agents/AA_RESOLVE_SPECIALIST_LT.md).
+
 Biblioteka paveldėta iš v1.8. Paskutiniai nurodyti integraciniai bandymai atlikti su DaVinci Resolve Studio **21.2.0.5**. v1.9 prideda GitHub žinių kaupimo procesą, **naujų Resolve integracinių rezultatų neteigia**. Įrankių naudojimas aprašytas [tools/README.md](tools/README.md), ankstesnė patirtis – [evidence/resolve-21.2.0.5.md](evidence/resolve-21.2.0.5.md).

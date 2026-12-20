@@ -1,5 +1,7 @@
 # Fusion graphs, keyframes, expressions, layout
 
+> Writing `.setting` macros (Titles, Transitions, controller nodes), Inspector controls and template installation are covered in [Fusion macro authoring](fusion-macro-authoring.md) and [templates and packaging](fusion-templates-packaging.md).
+
 ## Image output lookup on custom groups
 
 **Locally tested on one custom GroupOperator in Studio 21.2.0.6; independent review pending:** `group.Output` was `None`, while `group.FindMainOutput(1)` provided its published image output. Use that handle only after confirming the group's output layout, then read back the connection and inspect a rendered frame. The connected source may be reported as the group's internal result tool. See [conditions and limits](../evidence/text-reveal-promo-21.2.0.6.md).

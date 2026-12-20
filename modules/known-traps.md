@@ -89,3 +89,37 @@ These are bounded local observations, awaiting independent review; see [reproduc
 | Pass only `FilePath` dictionaries to `ImportMedia` without validating result | That input form returned `None` in one observed session | Try absolute path strings and inspect returned MediaPool items; check installed signatures |
 | Treat a personal/event reel like a keyword-selected podcast | Technically sound segments may omit the strongest moment and spoil authentic scene flow | Select expressive, meaningful visuals first, produce reviewable draft and identify choices needing human judgement |
 | Assume automated QA ensures natural audio or integrated Ducker is available | Cut-boundary phonemes may still be wrong; native A2 Ducker could not be controlled through tested API/UI | Listen at joins; report manual review needed and Ducker as an unresolved step, not a completed effect |
+
+## Fusion authoring and API findings, 2026
+
+Sources and conditions: [fusion-authoring-2026.md](../evidence/fusion-authoring-2026.md). Windows, Resolve **Studio**. Labels per [CONTRIBUTING.md](../CONTRIBUTING.md). None independently reproduced. Methods: [macro authoring](fusion-macro-authoring.md), [templates and packaging](fusion-templates-packaging.md).
+
+### Python API (Studio 21.2.2, external Python 3.13, 2026-12-20)
+
+| Action / assumption | Observed problem | Safer candidate |
+|---|---|---|
+| `MediaPool.ImportMedia` of a file that is already in the pool returns a new item | **Observed to fail:** it returned the **existing** item. Renaming or deleting that item took the user's original clip offline in every timeline; re-importing relinked it | Never rename or delete a Media Pool item that the same call did not create. Compare names/IDs before and after import |
+| `MediaPool.InsertFusionTitleIntoTimeline(...)` places a title without side effects | **Observed to fail:** it ripple-inserted on V1 and broke sync in that project | Work on a duplicate timeline; read back every track's item positions after insertion; prefer a validated `AppendToTimeline` placement |
+| Build an effect with `AddFusionComp` + `AddTool` on a compound-clip timeline item | **Observed to fail:** the comp looked correctly wired, but nothing appeared in renders or stills | Verify on a rendered frame; avoid compound-clip items for scripted comps until a working method is shown |
+| Call `resolve.OpenPage("fusion")` from an external script | **Observed to fail:** Resolve hung (Not Responding) | Avoid page switching from external scripts. Do Fusion work through `GetFusionCompByIndex` or ask the user to open the page |
+| `CreateSubtitlesFromAudio` on a fresh timeline | **Observed to fail:** returned True/None, produced no subtitles | Check for subtitle items after the call; treat it as unavailable until shown to work |
+| Set codec/format manually before render | **Observed to fail:** output contained audio only | `LoadRenderPreset("<preset>")` then render; probe the result with `ffprobe` |
+| Lengthen an imported still with `SetEnd` | Stills were imported as 1-frame clips in that project; a 1-frame still could not be extended | Check still duration settings before import; read back item length |
+| `ExportCurrentFrameAsStill` shows subtitles | Exported stills did not contain subtitles | Use a render for caption QA |
+
+### Fusion authoring (Studio 21.x–21.2.x)
+
+| Action / assumption | Observed problem | Safer candidate |
+|---|---|---|
+| Apply a custom text Fuse to `Text+` from the Styled Text context menu | **Observed to fail:** the title went blank; the original text was not copied into the Fuse | Script it: read `StyledText`, `AddModifier`, then `SetInput("Text", original)` on the modifier |
+| Ask for numbers with `comp:AskUser()` | **Observed to fail:** pressing Enter in a field hung Resolve; OK by mouse worked | Inspector controls on a controller macro; `UIManager` dialogs are untested |
+| Trust `GetAttrs().INPB_IC_Visible` right after load | Reported `false` for visible controls, so "change only if different" logic never hid them | Track the visibility state your own script set; hide by script after load |
+| Ship a button hidden in the file and show it later | Shown button ran no script when clicked | Keep it visible in the file and hide it by script after load |
+| Resize Inspector buttons at run time with `ICD_Width` | Width did not change | Fix widths in the file; use full-width spacer controls as row breaks |
+| Name Inspector pages only in `InstanceInput.Page` while internal tools use `ICS_ControlPage` | Pages appeared in the wrong order | Declare pages with `CT_Priority` at macro level; test on a newly inserted instance |
+| Use an Edit-page Effect template to animate letters of an existing `Text+` | The effect only receives the rendered image | Fusion-side controller or script acting on `StyledTextCLS` |
+| Connect `Text3D` or a 3D pass-through node directly to `MediaOut` | Connection refused (3D scene vs 2D image) | Insert `Renderer3D` (and `Merge3D` for several objects) |
+| Search for a Fusion **template** with `Ctrl+Space` | Not found | Install it as a macro in `Support\Fusion\Macros\<Category>\` |
+| Expect `.drfx` to install content to `Macros` or unpack a manual | No standard branch for Macros; extra files stay inside the archive | Ship a `.zip` with the `.drfx`, a separate macro `.setting` and the manual |
+| Run the Fusion Console snippet with global `comp` on the Edit page | `comp` was `nil` | Open the Fusion page; use `resolve:Fusion():GetCurrentComp()` |
+| Chain 100+ full-frame `RectangleMask` tools in a transition | Playback lag; final frames lingered on screen | Vector `sRectangle`/`sMerge` with one `sRender`; rewrite only changed inputs |
