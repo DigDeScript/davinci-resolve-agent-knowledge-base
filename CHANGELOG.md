@@ -1,3 +1,12 @@
+# Proposed: Fusion template authoring knowledge (2026-12-20)
+
+- New `modules/fusion-macro-authoring.md`: `.setting` anatomy, transition inputs, Inspector controls and page order, run-time visibility, time in control scripts, performance, Fuse modifiers on Text+, controller-node pattern for Text3D, dialogs, aspect scaling.
+- New `modules/fusion-templates-packaging.md`: install locations, discovery (`Ctrl+Space` vs Templates), thumbnails, `.drfx` behaviour, script menus and Workflow Integrations, distribution checklist.
+- `known-traps.md`: new section with Studio 21.2.2 Python API failures (including `ImportMedia` returning an existing item) and Fusion authoring traps.
+- New `evidence/fusion-authoring-2026.md` (author observations, not independently reproduced) and `agents/AA_RESOLVE_SPECIALIST_LT.md` (dedicated Resolve information-agent rules, Lithuanian). INDEX, GUIDE, AGENTS, README_LT and the Fusion module link to them.
+
+---
+
 # Proposed: title-promo lessons and portable validation (2026-11-14)
 
 - Add bounded Studio 21.2.0.6 font/style and published-group-output observations, reproduction steps and independent-review limits.
